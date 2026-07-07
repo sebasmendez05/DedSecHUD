@@ -1,10 +1,44 @@
-function Import-DedSecFiles {
+Write-Host "LOADER STARTED"
 
-    $Root = Split-Path $PSScriptRoot -Parent
 
-    . "$Root\Core\Layout.ps1"
-    . "$Root\Core\Renderer.ps1"
-    . "$Root\Core\Theme.ps1"
-    . "$Root\Core\Utils.ps1"
+$root = Split-Path $PSScriptRoot -Parent
+
+
+$folders = @(
+    "Core",
+    "Widgets"
+)
+
+
+foreach ($folder in $folders) {
+
+
+    $path = Join-Path $root $folder
+
+
+    Write-Host "CHECKING $path"
+
+
+    if (Test-Path $path) {
+
+
+        Get-ChildItem -Path $path -Filter *.ps1 |
+        Sort-Object Name |
+        ForEach-Object {
+
+
+            if ($_.Name -ne "Loader.ps1") {
+
+
+                Write-Host "LOADING $($_.FullName)"
+
+                . $_.FullName
+
+
+            }
+
+        }
+
+    }
 
 }

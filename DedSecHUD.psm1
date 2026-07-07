@@ -1,11 +1,6 @@
 # Load Core
 
-. "$PSScriptRoot\Core\Theme.ps1"
-. "$PSScriptRoot\Core\Layout.ps1"
-. "$PSScriptRoot\Core\Renderer.ps1"
-
-. "$PSScriptRoot\Widgets\System.ps1"
-. "$PSScriptRoot\Widgets\Network.ps1"
+. "$PSScriptRoot\Core\Loader.ps1"
 
 function Start-DedSecHUD {
 
@@ -40,3 +35,4 @@ foreach ($item in $networkInfo.GetEnumerator()) {
 New-Alias dedsec Start-DedSecHUD -Force
 
 Export-ModuleMember -Function Start-DedSecHUD, Get-SystemInfo, Get-NetworkInfo -Alias dedsec
+
