@@ -18,6 +18,16 @@ foreach ($item in $systemInfo.GetEnumerator()) {
     Add-Item $system $item.Key $item.Value
 }
 
+$dev = Add-Section $HUD "DEVELOPMENT"
+
+$devInfo = Get-DevToolsInfo
+
+foreach ($item in $devInfo.GetEnumerator()) {
+
+    Add-Item $dev $item.Key $item.Value
+
+}
+
 
 $network = Add-Section $HUD "NETWORK"
 
