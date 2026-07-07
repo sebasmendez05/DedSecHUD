@@ -1,18 +1,27 @@
-. "$PSScriptRoot\Core\Layout.ps1"
+# Load Core
 
+. "$PSScriptRoot\Core\Layout.ps1"
+. "$PSScriptRoot\Core\Renderer.ps1"
 
 function Start-DedSecHUD {
 
-    Write-Host "INITIALIZING DEDSEC HUD..." -ForegroundColor Green
+    Clear-Host
+
+    Write-Host "> INITIALIZING DEDSEC HUD..." -ForegroundColor Green
 
     $HUD = New-HUD
 
-    Write-Host "HUD ENGINE ONLINE" -ForegroundColor Cyan
+    $system = Add-Section $HUD "SYSTEM"
+
+    Add-Item $system "STATUS" "ONLINE"
+    Add-Item $system "USER" $env:USERNAME
+    Add-Item $system "HOST" $env:COMPUTERNAME
+
+    Render-HUD $HUD
 
 }
 
 
-Set-Alias dedsec Start-DedSecHUD
-
+New-Alias dedsec Start-DedSecHUD -Force
 
 Export-ModuleMember -Function Start-DedSecHUD -Alias dedsec

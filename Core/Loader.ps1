@@ -1,8 +1,10 @@
 function Import-DedSecFiles {
 
-    . "$PSScriptRoot\Layout.ps1"
-    . "$PSScriptRoot\Renderer.ps1"
-    . "$PSScriptRoot\Theme.ps1"
-    . "$PSScriptRoot\Utils.ps1"
+    $Root = Split-Path $PSScriptRoot -Parent
+
+    . "$Root\Core\Layout.ps1"
+    . "$Root\Core\Renderer.ps1"
+    . "$Root\Core\Theme.ps1"
+    . "$Root\Core\Utils.ps1"
 
 }
