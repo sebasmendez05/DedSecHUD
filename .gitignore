@@ -1,0 +1,11 @@
+# PowerShell
+*.ps1xml
+
+# VS Code
+.vscode/
+
+# Cache
+Cache/
+
+# Temp
+*.tmp
