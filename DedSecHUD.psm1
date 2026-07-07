@@ -5,6 +5,7 @@
 . "$PSScriptRoot\Core\Renderer.ps1"
 
 . "$PSScriptRoot\Widgets\System.ps1"
+. "$PSScriptRoot\Widgets\Network.ps1"
 
 function Start-DedSecHUD {
 
@@ -16,14 +17,19 @@ function Start-DedSecHUD {
 
     $system = Add-Section $HUD "SYSTEM"
 
-
 $systemInfo = Get-SystemInfo
 
-
 foreach ($item in $systemInfo.GetEnumerator()) {
-
     Add-Item $system $item.Key $item.Value
+}
 
+
+$network = Add-Section $HUD "NETWORK"
+
+$networkInfo = Get-NetworkInfo
+
+foreach ($item in $networkInfo.GetEnumerator()) {
+    Add-Item $network $item.Key $item.Value
 }
 
     Render-HUD $HUD
@@ -33,4 +39,4 @@ foreach ($item in $systemInfo.GetEnumerator()) {
 
 New-Alias dedsec Start-DedSecHUD -Force
 
-Export-ModuleMember -Function Start-DedSecHUD, Get-SystemInfo -Alias dedsec
+Export-ModuleMember -Function Start-DedSecHUD, Get-SystemInfo, Get-NetworkInfo -Alias dedsec
