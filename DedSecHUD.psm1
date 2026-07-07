@@ -28,6 +28,16 @@ foreach ($item in $devInfo.GetEnumerator()) {
 
 }
 
+$git = Add-Section $HUD "GIT"
+
+$gitInfo = Get-GitInfo
+
+foreach ($item in $gitInfo.GetEnumerator()) {
+
+    Add-Item $git $item.Key $item.Value
+
+}
+
 
 $network = Add-Section $HUD "NETWORK"
 
